@@ -29,7 +29,7 @@ bun "$SKILL_DIR/publishing/wechat-publication.ts" \
 ```bash
 MEDIA="$HOME/.local/state/jdy-writer/media/<本次文章>.json"
 bun "$SKILL_DIR/publishing/media-ledger.ts" --state-file "$MEDIA" \
-  --action add --key fish --draft-id "<已知草稿ID>" --article-title "<含序号的完整标题>" \
+  --action add --key fish --draft-id "<已知草稿ID>" --article-title "<完整标题>" \
   --type channels --source "https://weixin.qq.com/sph/<原分享ID>" \
   --author "<视频号作者>" --media-title "<视频标题>" --after "<插入点前的准确正文>"
 
