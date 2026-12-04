@@ -1,6 +1,0 @@
----
-default_provider: google
-default_resolution: 2k
-default_detail: high
-default_ar: "1:1"
----
