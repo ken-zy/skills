@@ -17,14 +17,16 @@
 
 ---
 
-## 二、通用人像锚定片段（AI 生图必带，防显老、防假面）
+## 二、通用人像锚定片段（AI 生图必带：锁角度防假脸 + 防显老）
 
-每次调用 `image-generator` 锁定真人底片时，**必须**拼入以下人像约束段落（替换原来的 `raw pores` 写法）：
+每次调用 `image-generator` 锁定真人底片换背景时，**必须**拼入以下人像约束段落（核心纪律：**严禁要求 AI 自由脑补大角度转身或全新头姿**，必须锁死参考原照的头肩角度与相近手势，确保 100% 是本人；若仍略显老，出图后交由 `scripts/retouch_portrait.py` 本地高低频柔化眼袋法令纹）：
 
 ```text
-SUBJECT & NATURAL COMMERCIAL BEAUTIFICATION:
+SUBJECT, POSE-LOCK & NATURAL COMMERCIAL LIGHTING:
 - Preserve 100% EXACT facial identity, eye shape, nose, mouth, half-rim browline glasses, neat dark-brown hairstyle, and outfit from the reference photo.
-- Apply subtle high-end commercial portrait lighting & retouching so the subject looks rested, bright, sharp, and youthful (~29–31yo founder energy): soft even warm studio key fill light across the face, gently brighten and soften under-eye shadows/tear troughs, forehead creases, and nasolabial folds by ~75% while preserving believable fine natural skin texture — NEVER aged, NEVER harsh downward shadow wrinkles, NEVER waxy plastic doll.
+- STRICT POSE & HEAD-ANGLE LOCK: Keep the EXACT same head angle, camera perspective, facial expression, and natural hand gesture as the reference photo — DO NOT invent a rotated side-profile pose or re-synthesize a different face geometry.
+- Unified physical light field: Place the subject and the new background inside ONE coherent camera lens, depth-of-field, and natural studio light falloff (ZERO hard-pasted cutout edges).
+- Rested youthful commercial lighting (~29–31yo founder energy): soft even warm studio key fill light across the face, gently brighten and soften under-eye shadows, forehead creases, and nasolabial folds while preserving fine natural skin texture — NEVER aged, NEVER harsh downward shadow wrinkles, NEVER waxy plastic doll.
 ```
 
 ---
@@ -42,7 +44,7 @@ Generate a {{RATIO_DESC}} high-CTR Higgsfield-style viral cover photograph based
 
 SCENE & FOREGROUND DEPTH OVERLAP:
 - Candid 24mm f/2.0 close-up studio realism with natural warm key lighting and subtle film grain.
-- Dynamic engaging pose: {{POSE_DESC, e.g., leaning slightly forward with a confident friendly smile, holding a lime-green chalk stick near shoulder height}}.
+- Pose lock: Keep the EXACT same head angle, camera perspective, and natural hand gesture as {{REF_IMAGE_PATH}} (DO NOT invent a rotated side-profile pose or change facial geometry).
 - Behind the subject (slightly soft-focused) is a dark matte charcoal chalkboard filling the upper 65% of the frame.
 - Written neatly in white chalk on the board are ONLY these exact unique items (ZERO duplicates, ZERO Chinese answers/spoilers): {{BOARD_ITEMS}}. Highlight ONLY the final key item `{{ACCENT_ITEM}}` with a vivid electric acid-lime (#CCFF00) chalk circle or box.
 - The subject's head and hair naturally overlap the lower-middle edge of the chalkboard writing for authentic 3D depth.
